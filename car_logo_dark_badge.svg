@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="100%" height="100%">
+  <!-- Background Badge -->
+  <rect width="600" height="600" rx="120" fill="#08080A" />
+  <rect x="15" y="15" width="570" height="570" rx="105" fill="none" stroke="#222" stroke-width="3" />
+
+  <!-- Car Emblem -->
+  <g id="car-logo" transform="translate(0, 5)">
+    <!-- Outer sports car silhouette / roof / pillars / fenders -->
+    <path d="M 235,160 L 365,160 L 435,215 L 480,240 Q 510,260 510,310 L 510,360 Q 510,400 480,410 L 440,425 L 390,320 L 300,180 L 210,320 L 160,425 L 120,410 Q 90,400 90,360 L 90,310 Q 90,260 120,240 L 165,215 Z" 
+          fill="none" stroke="#FF0022" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" />
+
+    <!-- Windshield inner frame lines -->
+    <path d="M 245,178 L 355,178 L 420,225 L 375,300 L 300,185 L 225,300 L 180,225 Z" 
+          fill="none" stroke="#FF0022" stroke-width="14" stroke-linejoin="round" />
+
+    <!-- Left & Right Front Fender Aero Lines -->
+    <path d="M 115,315 Q 150,290 220,315 L 175,400 Q 115,385 115,315 Z" 
+          fill="none" stroke="#FF0022" stroke-width="14" stroke-linejoin="round" />
+    <path d="M 485,315 Q 450,290 380,315 L 425,400 Q 485,385 485,315 Z" 
+          fill="none" stroke="#FF0022" stroke-width="14" stroke-linejoin="round" />
+
+    <!-- Central Chevron / A-Frame Triangle -->
+    <polygon points="300,185 425,415 175,415" 
+             fill="none" stroke="#FF0022" stroke-width="20" stroke-linejoin="round" />
+
+    <!-- Center White Horizontal Grille Slats (5 Chevron Bars) -->
+    <g fill="#FFFFFF">
+      <polygon points="268,325 300,318 332,325 330,334 300,327 270,334" />
+      <polygon points="256,346 300,338 344,346 342,356 300,348 258,356" />
+      <polygon points="244,369 300,360 356,369 354,379 300,370 246,379" />
+      <polygon points="232,392 300,382 368,392 366,403 300,393 234,403" />
+      <polygon points="220,416 300,404 380,416 377,427 300,416 223,427" />
+    </g>
+  </g>
+</svg>
