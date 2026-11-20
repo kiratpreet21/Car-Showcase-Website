@@ -5,3 +5,4 @@ screenshots
 test_results.json
 verification_report.json
 prod_verify_results.json
+artifacts/
