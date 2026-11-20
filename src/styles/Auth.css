@@ -1,0 +1,54 @@
+/* Scoped under .page-auth */
+.page-auth .field-error {
+    color: #E60000;
+    font-size: 0.72rem;
+    margin-top: 3px;
+    display: block;
+}
+
+.page-auth .form-group input.input-error {
+    border-color: #E60000 !important;
+}
+
+.page-auth .form-alert {
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    display: none;
+}
+
+.page-auth .form-alert.error {
+    background: rgba(230,0,0,0.08);
+    border: 1px solid rgba(230,0,0,0.3);
+    color: #ff6b6b;
+}
+
+.page-auth .form-alert.success {
+    background: rgba(0,180,0,0.08);
+    border: 1px solid rgba(0,180,0,0.3);
+    color: #6fcf97;
+}
+
+.page-auth .btn-full {
+    width: 100%;
+}
+
+.page-auth .forgot-link {
+    float: right;
+    font-size: 0.75rem;
+    color: #555;
+    margin-top: -0.2rem;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.page-auth .forgot-link:hover {
+    color: #E60000;
+}
+
+.page-auth .password-hint {
+    font-size: 0.7rem;
+    color: #555;
+    margin-top: 3px;
+}
