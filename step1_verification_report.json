@@ -1,0 +1,128 @@
+{
+  "devDiffs": [
+    {
+      "width": 1440,
+      "dimensionsRef": "1440x4958",
+      "dimensionsReact": "1440x4958",
+      "dimensionsMatch": true,
+      "totalPixels": 7139520,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/diff_full_1440.png"
+    },
+    {
+      "width": 1024,
+      "dimensionsRef": "1024x4929",
+      "dimensionsReact": "1024x4929",
+      "dimensionsMatch": true,
+      "totalPixels": 5047296,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/diff_full_1024.png"
+    },
+    {
+      "width": 900,
+      "dimensionsRef": "900x6075",
+      "dimensionsReact": "900x6075",
+      "dimensionsMatch": true,
+      "totalPixels": 5467500,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/diff_full_900.png"
+    },
+    {
+      "width": 768,
+      "dimensionsRef": "768x6980",
+      "dimensionsReact": "768x6980",
+      "dimensionsMatch": true,
+      "totalPixels": 5360640,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/diff_full_768.png"
+    },
+    {
+      "width": 560,
+      "dimensionsRef": "560x6738",
+      "dimensionsReact": "560x6738",
+      "dimensionsMatch": true,
+      "totalPixels": 3773280,
+      "diffPixels": 0,
+      "diffPercent": 0,
+      "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/diff_full_560.png"
+    }
+  ],
+  "prodDiffs": [],
+  "canaryTest": {
+    "detectedDiff": true,
+    "diffPixels": 570211,
+    "diffPercent": 7.9867,
+    "diffImage": "/Users/praghammonga/Desktop/Car-Showcase-Website/screenshots/fullpage/canary_diff_1440.png"
+  },
+  "themeMorphAndParallax": {
+    "ref": [
+      {
+        "scrollY": 900,
+        "themeLight": true,
+        "discoverBg": "rgb(255, 255, 255)",
+        "discoverContainerTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "navBg": "rgba(239, 239, 239, 0.608)"
+      },
+      {
+        "scrollY": 1400,
+        "themeLight": true,
+        "discoverBg": "rgb(255, 255, 255)",
+        "discoverContainerTransform": "matrix(0.997804, 0, 0, 0.997804, 0, -2.46183)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "navBg": "rgba(246, 246, 246, 0.71)"
+      },
+      {
+        "scrollY": 2000,
+        "themeLight": false,
+        "discoverBg": "rgb(238, 238, 238)",
+        "discoverContainerTransform": "matrix(0.993236, 0, 0, 0.993236, 0, -7.59385)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 41.265)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 41.265)",
+        "navBg": "rgba(248, 248, 248, 0.75)"
+      }
+    ],
+    "react": [
+      {
+        "scrollY": 900,
+        "themeLight": true,
+        "discoverBg": "rgb(255, 255, 255)",
+        "discoverContainerTransform": "matrix(1, 0, 0, 1, 0, 0)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "navBg": "rgba(239, 239, 239, 0.608)"
+      },
+      {
+        "scrollY": 1400,
+        "themeLight": true,
+        "discoverBg": "rgb(255, 255, 255)",
+        "discoverContainerTransform": "matrix(0.997809, 0, 0, 0.997809, 0, -2.4568)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 45)",
+        "navBg": "rgba(243, 243, 243, 0.663)"
+      },
+      {
+        "scrollY": 2000,
+        "themeLight": false,
+        "discoverBg": "rgb(238, 238, 238)",
+        "discoverContainerTransform": "matrix(0.993226, 0, 0, 0.993226, 0, -7.60518)",
+        "featuredHeaderTransform": "matrix(1, 0, 0, 1, 0, 41.2425)",
+        "featuredGridTransform": "matrix(1, 0, 0, 1, 0, 41.2425)",
+        "navBg": "rgba(246, 246, 246, 0.71)"
+      }
+    ]
+  },
+  "repoCheck": {
+    "countObjects": "count: 79\nsize: 7.79 MiB\nin-pack: 109\npacks: 1\nsize-pack: 368.07 MiB\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+    "filesOver50MB": [
+      "-rw-r--r--@ 1 praghammonga  staff    53M Nov 20 14:29 public/911.mp4",
+      "-rw-r--r--@ 1 praghammonga  staff    73M Nov 20 14:29 public/Landing 5.mp4"
+    ]
+  }
+}
