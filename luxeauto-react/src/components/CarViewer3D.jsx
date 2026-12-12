@@ -291,7 +291,7 @@ export default function CarViewer3D({
       powerPreference: 'high-performance',
     });
     renderer.setSize(getW(), getH());
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -732,16 +732,34 @@ export default function CarViewer3D({
     const resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
 
+    let isCanvasVisible = true;
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isCanvasVisible = entry.isIntersecting;
+          if (isCanvasVisible && !disposed && !animationFrameId) {
+            animationFrameId = requestAnimationFrame(animate);
+          }
+        });
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(container);
+
     const animate = () => {
-      if (disposed) return;
+      if (disposed || !isCanvasVisible) {
+        animationFrameId = null;
+        return;
+      }
       animationFrameId = requestAnimationFrame(animate);
       controls.update();
       renderer.render(scene, camera);
     };
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
+      visibilityObserver.disconnect();
       window.removeEventListener('resize', handleResize);
       resizeObserver.disconnect();
       controls.removeEventListener('start', onControlStart);

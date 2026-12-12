@@ -1,22 +1,10 @@
-import { useRef } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatCurrency } from '../data/cars';
 import WishlistButton from './WishlistButton';
 
 export default function CarCard({ car, onSelect }) {
-  const videoRef = useRef(null);
-
-  const handleMouseEnter = () => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  };
+  const [hovered, setHovered] = useState(false);
 
   const persistSelectedCar = () => {
     localStorage.setItem('selectedCar', JSON.stringify(car));
@@ -26,25 +14,30 @@ export default function CarCard({ car, onSelect }) {
     <article
       className="car-card premium-card"
       style={{ cursor: 'pointer' }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
       onClick={() => onSelect(car)}
     >
       <img
         src={car.img}
         alt={car.name}
         loading="lazy"
+        decoding="async"
         className="premium-card-bg"
       />
-      <video
-        ref={videoRef}
-        src={car.video}
-        className="premium-card-video"
-        loop
-        muted
-        playsInline
-        preload="none"
-      />
+      {/* Only mount the 30-50MB preview video while actively hovered */}
+      {hovered && (
+        <video
+          src={car.video}
+          className="premium-card-video"
+          style={{ opacity: 1 }}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
+        />
+      )}
       <div className="premium-card-overlay" />
 
       <div className="premium-card-top">

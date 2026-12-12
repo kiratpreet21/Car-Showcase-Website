@@ -71,129 +71,24 @@ export default function HomePage() {
     return () => revealObserver.disconnect();
   }, []);
 
+  // Lightweight IntersectionObserver navbar theme toggle (avoids scroll-event layout thrashing & full-screen repaints)
   useEffect(() => {
-    const cinematicContainer = cinematicContainerRef.current;
     const discoverSection = discoverSectionRef.current;
-    const discoverContainer = discoverContainerRef.current;
-    const featuredSection = featuredSectionRef.current;
-    const featuredHeader = featuredHeaderRef.current;
-    const featuredGrid = featuredGridRef.current;
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    if (!discoverSection) return;
 
-    let isScrollAnimating = false;
-    let rafId = null;
-
-    const handleThemeAndScrollAnimation = () => {
-      if (!discoverSection || !featuredSection) return;
-
-      const vh = window.innerHeight;
-      const dRect = discoverSection.getBoundingClientRect();
-      const fRect = featuredSection.getBoundingClientRect();
-
-      const isLightActive = dRect.top <= 70 && fRect.top > 80;
-      document.body.classList.toggle('theme-light', isLightActive);
-
-      if (prefersReducedMotion) {
-        discoverSection.style.backgroundColor = '#ffffff';
-        if (discoverContainer) {
-          discoverContainer.style.opacity = '1';
-          discoverContainer.style.transform = 'none';
-        }
-        if (featuredHeader) {
-          featuredHeader.style.transform = 'none';
-          featuredHeader.style.opacity = '1';
-        }
-        if (featuredGrid) {
-          featuredGrid.style.transform = 'none';
-          featuredGrid.style.opacity = '1';
-        }
-        return;
-      }
-
-      const startY = vh * 0.95;
-      const endY = 80;
-      const progress = Math.max(
-        0,
-        Math.min(1, (startY - fRect.top) / (startY - endY))
-      );
-
-      if (fRect.top <= vh && fRect.top >= -vh) {
-        const colorVal = Math.round(255 * (1 - Math.pow(progress, 1.25)));
-        discoverSection.style.backgroundColor = `rgb(${colorVal}, ${colorVal}, ${colorVal})`;
-
-        if (discoverContainer) {
-          const exitProgress = Math.max(0, Math.min(1, progress * 1.4));
-          const exitOpacity = Math.max(0, (1 - exitProgress * 1.1).toFixed(3));
-          const exitScale = (1 - exitProgress * 0.04).toFixed(3);
-          const exitY = (-exitProgress * 45).toFixed(1);
-          discoverContainer.style.opacity = exitOpacity;
-          discoverContainer.style.transform = `translateY(${exitY}px) scale(${exitScale})`;
-        }
-
-        const enterProgress = Math.max(0, Math.min(1, (progress - 0.1) / 0.9));
-        const enterY = ((1 - enterProgress) * 45).toFixed(1);
-        const enterOpacity = Math.min(1, enterProgress * 1.5).toFixed(3);
-
-        if (featuredHeader) {
-          featuredHeader.style.transform = `translateY(${enterY}px)`;
-          featuredHeader.style.opacity = enterOpacity;
-        }
-        if (featuredGrid) {
-          featuredGrid.style.transform = `translateY(${enterY}px)`;
-          featuredGrid.style.opacity = enterOpacity;
-        }
-      } else if (fRect.top > vh) {
-        discoverSection.style.backgroundColor = '#ffffff';
-        if (discoverContainer) {
-          discoverContainer.style.opacity = '1';
-          discoverContainer.style.transform = 'none';
-        }
-        if (featuredHeader) {
-          featuredHeader.style.transform = 'translateY(45px)';
-          featuredHeader.style.opacity = '0';
-        }
-        if (featuredGrid) {
-          featuredGrid.style.transform = 'translateY(45px)';
-          featuredGrid.style.opacity = '0';
-        }
-      } else if (fRect.top < endY) {
-        if (featuredHeader) {
-          featuredHeader.style.transform = 'none';
-          featuredHeader.style.opacity = '1';
-        }
-        if (featuredGrid) {
-          featuredGrid.style.transform = 'none';
-          featuredGrid.style.opacity = '1';
-        }
-      }
-    };
-
-    const triggerScrollTick = () => {
-      if (!isScrollAnimating) {
-        rafId = requestAnimationFrame(() => {
-          handleThemeAndScrollAnimation();
-          isScrollAnimating = false;
+    const themeObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          document.body.classList.toggle('theme-light', entry.isIntersecting);
         });
-        isScrollAnimating = true;
-      }
-    };
+      },
+      { rootMargin: '-70px 0px -70% 0px', threshold: 0 }
+    );
 
-    if (cinematicContainer) {
-      cinematicContainer.addEventListener('scroll', triggerScrollTick, {
-        passive: true,
-      });
-    }
-    window.addEventListener('scroll', triggerScrollTick, { passive: true });
-    handleThemeAndScrollAnimation();
-
+    themeObserver.observe(discoverSection);
     return () => {
-      if (cinematicContainer) {
-        cinematicContainer.removeEventListener('scroll', triggerScrollTick);
-      }
-      window.removeEventListener('scroll', triggerScrollTick);
-      if (rafId) cancelAnimationFrame(rafId);
+      themeObserver.disconnect();
+      document.body.classList.remove('theme-light');
     };
   }, []);
 

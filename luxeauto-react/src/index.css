@@ -828,8 +828,7 @@ ul {
     flex-direction: column;
     justify-content: center;
     margin: 0 !important;
-    transition: background-color 0.25s linear, color 0.25s linear;
-    will-change: background-color;
+    background-color: #ffffff;
 }
 
 .discover-container {
@@ -838,8 +837,6 @@ ul {
     width: 100%;
     position: relative;
     z-index: 6;
-    transition: opacity 0.25s linear, transform 0.25s linear;
-    will-change: opacity, transform;
 }
 
 .discover-headline {

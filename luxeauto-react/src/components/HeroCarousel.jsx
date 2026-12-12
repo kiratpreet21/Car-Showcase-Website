@@ -3,39 +3,15 @@ import { HERO_SLIDES } from '../data/cars';
 
 export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [isInView, setIsInView] = useState(true);
   const sectionRef = useRef(null);
-  const videoRefs = useRef([]);
+  const videoRef = useRef(null);
 
   const goToSlide = (index) => {
     setCurrentSlide(index);
   };
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 7000);
-    return () => clearTimeout(timer);
-  }, [currentSlide]);
-
-  useEffect(() => {
-    videoRefs.current.forEach((video, idx) => {
-      if (!video) return;
-      if (idx === currentSlide) {
-        if (video.readyState < 2) video.load();
-        video.currentTime = 0;
-        video.play().catch(() => {});
-      } else {
-        video.pause();
-      }
-    });
-
-    const nextIdx = (currentSlide + 1) % HERO_SLIDES.length;
-    const nextVideo = videoRefs.current[nextIdx];
-    if (nextVideo && nextVideo.preload !== 'auto') {
-      nextVideo.preload = 'auto';
-    }
-  }, [currentSlide]);
-
+  // Track whether the hero is actually visible in the viewport
   useEffect(() => {
     const sectionEl = sectionRef.current;
     if (!sectionEl) return;
@@ -43,27 +19,43 @@ export default function HeroCarousel() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          const activeVideo = videoRefs.current[currentSlide];
-          if (!activeVideo) return;
-          if (entry.isIntersecting) {
-            activeVideo.play().catch(() => {});
-          } else {
-            activeVideo.pause();
-          }
+          setIsInView(entry.isIntersecting);
         });
       },
-      { threshold: 0.15 }
+      { threshold: 0.1 }
     );
 
     observer.observe(sectionEl);
     return () => observer.disconnect();
-  }, [currentSlide]);
+  }, []);
+
+  // Only auto-advance while hero is visible (prevents decoding 50MB+ videos off-screen)
+  useEffect(() => {
+    if (!isInView) return;
+    const timer = setTimeout(() => {
+      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 8000);
+    return () => clearTimeout(timer);
+  }, [currentSlide, isInView]);
+
+  // Play/pause the single active video element
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (isInView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isInView, currentSlide]);
 
   const scrollToSection = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
+
+  const activeSlide = HERO_SLIDES[currentSlide] || HERO_SLIDES[0];
 
   return (
     <section
@@ -72,26 +64,21 @@ export default function HeroCarousel() {
       id="home"
       data-theme="dark"
     >
-      {HERO_SLIDES.map((slide, idx) => (
-        <div
-          key={slide.id}
-          className={`hero-slide${idx === currentSlide ? ' active' : ''}`}
-        >
-          <video
-            ref={(el) => {
-              videoRefs.current[idx] = el;
-            }}
-            src={slide.video}
-            poster={slide.poster}
-            autoPlay={idx === 0}
-            muted
-            loop
-            playsInline
-            preload={idx === 0 ? 'auto' : 'none'}
-            className="hero-video"
-          />
-        </div>
-      ))}
+      {/* Mount only ONE active video decoder at a time instead of 5 simultaneous 40-70MB streams */}
+      <div className="hero-slide active" style={{ opacity: 1, zIndex: 1 }}>
+        <video
+          key={activeSlide.id}
+          ref={videoRef}
+          src={activeSlide.video}
+          poster={activeSlide.poster}
+          autoPlay={isInView}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="hero-video"
+        />
+      </div>
 
       <div className="video-overlay" />
 
