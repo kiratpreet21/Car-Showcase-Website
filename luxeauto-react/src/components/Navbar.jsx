@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -68,7 +69,7 @@ export default function Navbar() {
           }}
         >
           <img
-            src="/car_logo.svg"
+            src={assetUrl('/car_logo.svg')}
             alt="LuxeAuto Logo"
             className="brand-logo-img"
           />

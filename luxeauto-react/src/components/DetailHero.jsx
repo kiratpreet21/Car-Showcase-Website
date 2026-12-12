@@ -1,15 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { formatCurrency } from '../data/cars';
+import { assetUrl } from '../utils/assetUrl';
 import WishlistButton from './WishlistButton';
 
 function resolveAssetSrc(src, fallback) {
-  const value = src || fallback;
-  if (!value) return fallback;
-  if (value.startsWith('http://') || value.startsWith('https://') || value.startsWith('/')) {
-    return value;
-  }
-  return `/${value}`;
+  return assetUrl(src || fallback);
 }
 
 export default function DetailHero({ car }) {

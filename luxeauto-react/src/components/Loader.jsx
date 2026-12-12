@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Loader() {
   const [loaded, setLoaded] = useState(() => Boolean(sessionStorage.getItem('loaderShown')));
@@ -22,7 +23,7 @@ export default function Loader() {
       <div className="loader">
         <div className="loader-logo">
           <img
-            src="/car_logo_dark_badge.svg"
+            src={assetUrl('/car_logo_dark_badge.svg')}
             alt="LuxeAuto Logo"
             className="loader-logo-img"
           />

@@ -9,6 +9,7 @@ import { MTLLoader } from 'three/examples/jsm/loaders/MTLLoader.js';
 import JSZip from 'jszip';
 import { WheelManager } from '../three/WheelManager';
 import { InteriorMaterialManager } from '../three/InteriorMaterialManager';
+import { assetUrl } from '../utils/assetUrl';
 
 const PAINT_PRESETS = {
   // Shades
@@ -374,7 +375,7 @@ export default function CarViewer3D({
     scene.add(shadowMesh);
 
     new RGBELoader().load(
-      '/BMW M4.hdr',
+      assetUrl('/BMW M4.hdr'),
       (texture) => {
         if (disposed) {
           texture.dispose();
@@ -702,16 +703,19 @@ export default function CarViewer3D({
 
     if (isFerrari) {
       loadModelWithFallback(
-        ['/2020_ferrari_812_gts/scene.gltf'],
-        '/2020_ferrari_812_gts.zip'
+        [assetUrl('/2020_ferrari_812_gts/scene.gltf')],
+        assetUrl('/2020_ferrari_812_gts.zip')
       );
     } else if (isMcLaren) {
       loadModelWithFallback(
-        ['/mclaren_p1__www.vecarz.com/scene.gltf'],
-        ['/mclaren_p1__www.vecarz.com.zip']
+        [assetUrl('/mclaren_p1__www.vecarz.com/scene.gltf')],
+        [assetUrl('/mclaren_p1__www.vecarz.com.zip')]
       );
     } else {
-      loadModelWithFallback(['/BMW M4/scene.gltf'], '/2025_bmw_m4_competition.zip');
+      loadModelWithFallback(
+        [assetUrl('/BMW M4/scene.gltf')],
+        assetUrl('/2025_bmw_m4_competition.zip')
+      );
     }
 
     const handleResize = () => {

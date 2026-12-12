@@ -1,3 +1,5 @@
+import { assetUrl } from '../utils/assetUrl';
+
 export default function AboutSection() {
   return (
     <section
@@ -6,7 +8,7 @@ export default function AboutSection() {
       style={{ justifyContent: 'center', paddingBottom: 0 }}
     >
       <img
-        src="/peter-broomfield-m3m-lnR90uM-unsplash.jpg"
+        src={assetUrl('/peter-broomfield-m3m-lnR90uM-unsplash.jpg')}
         className="bg-video"
         alt="LuxeAuto Luxury Showroom"
         loading="lazy"

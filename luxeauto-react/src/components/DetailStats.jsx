@@ -1,12 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { assetUrl } from '../utils/assetUrl';
 
 function resolveAssetSrc(src, fallback) {
-  const value = src || fallback;
-  if (!value) return fallback;
-  if (value.startsWith('http://') || value.startsWith('https://') || value.startsWith('/')) {
-    return value;
-  }
-  return `/${value}`;
+  return assetUrl(src || fallback);
 }
 
 export default function DetailStats({ car }) {

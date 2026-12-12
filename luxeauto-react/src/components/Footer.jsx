@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FEATURED_CARS } from '../data/cars';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   return (
@@ -30,7 +31,7 @@ export default function Footer() {
             style={{ marginBottom: '18px', display: 'inline-flex' }}
           >
             <img
-              src="/car_logo.svg"
+              src={assetUrl('/car_logo.svg')}
               alt="LuxeAuto Logo"
               className="brand-logo-img"
             />

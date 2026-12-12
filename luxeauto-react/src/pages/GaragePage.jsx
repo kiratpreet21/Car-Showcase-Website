@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { FEATURED_CARS, formatCurrency } from '../data/cars';
+import { assetUrl } from '../utils/assetUrl';
 import '../styles/pages.css';
 
 export default function GaragePage() {
@@ -137,7 +138,7 @@ export default function GaragePage() {
                 {savedConfigs.map((cfg) => (
                   <article key={cfg.id} className="garage-card">
                     <img
-                      src={cfg.carImg || '/download.jpg'}
+                      src={assetUrl(cfg.carImg || '/download.jpg')}
                       alt={cfg.carName || 'Saved Vehicle'}
                       loading="lazy"
                     />

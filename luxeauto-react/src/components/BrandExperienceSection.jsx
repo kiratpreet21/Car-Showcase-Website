@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { assetUrl } from '../utils/assetUrl';
 
 const PILLARS = [
   {
@@ -6,7 +7,7 @@ const PILLARS = [
     category: 'Engineering',
     title: 'PERFORMANCE',
     desc: 'Precision engineering, exhilarating acceleration, and performance designed around the driving experience.',
-    img: '/josh-berquist-_4sWbzH5fp8-unsplash.jpg',
+    img: assetUrl('/josh-berquist-_4sWbzH5fp8-unsplash.jpg'),
     alt: 'Performance luxury sports car',
   },
   {
@@ -14,7 +15,7 @@ const PILLARS = [
     category: 'Aesthetics',
     title: 'DESIGN',
     desc: 'Sculpted silhouettes, aerodynamic proportions, and distinctive automotive design.',
-    img: '/kevin-jiner-Tos5GOUnnHo-unsplash.jpg',
+    img: assetUrl('/kevin-jiner-Tos5GOUnnHo-unsplash.jpg'),
     alt: 'Sculpted automotive exterior design',
   },
   {
@@ -22,7 +23,7 @@ const PILLARS = [
     category: 'Materials',
     title: 'CRAFTSMANSHIP',
     desc: 'Premium materials, refined interiors, meticulous detailing, and exceptional finishes.',
-    img: '/rana-singh-Vo28HDfaYR4-unsplash.jpg',
+    img: assetUrl('/rana-singh-Vo28HDfaYR4-unsplash.jpg'),
     alt: 'Luxury automotive craftsmanship and detailing',
   },
   {
@@ -30,7 +31,7 @@ const PILLARS = [
     category: 'Technology',
     title: 'INNOVATION',
     desc: 'Interactive 3D vehicle visualization, modern technology, and immersive customization.',
-    img: '/peter-miranda-a2Qs_LkM8-8-unsplash.jpg',
+    img: assetUrl('/peter-miranda-a2Qs_LkM8-8-unsplash.jpg'),
     alt: 'Modern automotive innovation',
   },
   {
@@ -38,7 +39,7 @@ const PILLARS = [
     category: 'Bespoke',
     title: 'PERSONALIZATION',
     desc: 'Make every detail yours with custom exterior colours, wheels, interior materials, and optional packages.',
-    img: '/samuel-hagger-LjaixrF1Y9Q-unsplash.jpg',
+    img: assetUrl('/samuel-hagger-LjaixrF1Y9Q-unsplash.jpg'),
     alt: 'Custom luxury vehicle exterior personalization',
   },
 ];
