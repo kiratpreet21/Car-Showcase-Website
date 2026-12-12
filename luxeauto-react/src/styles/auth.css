@@ -1,0 +1,75 @@
+/* Auth Pages (Login & Register) */
+.auth-page .field-error {
+  color: #E60000;
+  font-size: 0.72rem;
+  margin-top: 3px;
+  display: block;
+}
+
+.auth-page .form-group input.input-error {
+  border-color: #E60000 !important;
+}
+
+.auth-page .form-alert {
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.auth-page .form-alert.error {
+  background: rgba(230, 0, 0, 0.08);
+  border: 1px solid rgba(230, 0, 0, 0.3);
+  color: #ff6b6b;
+}
+
+.auth-page .form-alert.success {
+  background: rgba(0, 180, 0, 0.08);
+  border: 1px solid rgba(0, 180, 0, 0.3);
+  color: #6fcf97;
+}
+
+.auth-page .btn-full {
+  width: 100%;
+}
+
+.auth-page .forgot-link {
+  float: right;
+  font-size: 0.75rem;
+  color: #555;
+  margin-top: -0.2rem;
+}
+
+.auth-page .forgot-link:hover {
+  color: #E60000;
+}
+
+.auth-page .password-hint {
+  font-size: 0.7rem;
+  color: #555;
+  margin-top: 3px;
+}
+
+.auth-page .password-toggle-btn {
+  float: right;
+  background: none;
+  border: none;
+  color: #a5a5a5;
+  font-size: 0.74rem;
+  cursor: pointer;
+  padding: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.auth-page .password-toggle-btn:hover {
+  color: #E60000;
+}
+
+.auth-demo-note {
+  text-align: center;
+  font-size: 0.76rem;
+  color: #666;
+  margin-top: 1rem;
+}
+
