@@ -31,7 +31,7 @@ export default function Footer() {
             style={{ marginBottom: '18px', display: 'inline-flex' }}
           >
             <img
-              src={assetUrl('/car_logo.svg')}
+              src={assetUrl('/photos/car_logo.svg')}
               alt="LuxeAuto Logo"
               className="brand-logo-img"
             />

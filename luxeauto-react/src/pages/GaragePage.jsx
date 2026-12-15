@@ -138,7 +138,7 @@ export default function GaragePage() {
                 {savedConfigs.map((cfg) => (
                   <article key={cfg.id} className="garage-card">
                     <img
-                      src={assetUrl(cfg.carImg || '/download.jpg')}
+                      src={assetUrl(cfg.carImg || '/photos/download.jpg')}
                       alt={cfg.carName || 'Saved Vehicle'}
                       loading="lazy"
                     />

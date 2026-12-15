@@ -12,7 +12,7 @@ export default function DetailHero({ car }) {
   const gallery =
     Array.isArray(car.images) && car.images.length > 0
       ? car.images
-      : [car.stickerMain || car.img || '/BMW sticker 1.png'];
+      : [car.stickerMain || car.img || '/photos/BMW sticker 1.png'];
 
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -20,7 +20,7 @@ export default function DetailHero({ car }) {
     setActiveIndex(0);
   }, [car.id]);
 
-  const currentSrc = resolveAssetSrc(gallery[activeIndex] || gallery[0], '/BMW sticker 1.png');
+  const currentSrc = resolveAssetSrc(gallery[activeIndex] || gallery[0], '/photos/BMW sticker 1.png');
   const isSticker = currentSrc.toLowerCase().includes('sticker');
 
   const handlePrev = () => {
@@ -109,7 +109,7 @@ export default function DetailHero({ car }) {
               onClick={() => setActiveIndex(idx)}
               aria-label={`View ${car.name} angle ${idx + 1}`}
             >
-              <img src={resolveAssetSrc(imgUrl, '/download.jpg')} alt={`${car.name} thumbnail ${idx + 1}`} />
+              <img src={resolveAssetSrc(imgUrl, '/photos/download.jpg')} alt={`${car.name} thumbnail ${idx + 1}`} />
             </button>
           ))}
         </div>

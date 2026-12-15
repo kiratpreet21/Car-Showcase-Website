@@ -8,7 +8,7 @@ export default function AboutSection() {
       style={{ justifyContent: 'center', paddingBottom: 0 }}
     >
       <img
-        src={assetUrl('/peter-broomfield-m3m-lnR90uM-unsplash.jpg')}
+        src={assetUrl('/photos/peter-broomfield-m3m-lnR90uM-unsplash.jpg')}
         className="bg-video"
         alt="LuxeAuto Luxury Showroom"
         loading="lazy"

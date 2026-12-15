@@ -3,12 +3,62 @@ import { HERO_SLIDES } from '../data/cars';
 
 export default function HeroCarousel() {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [activeSlot, setActiveSlot] = useState(0);
+  const [slotSlides, setSlotSlides] = useState([0, 1 % HERO_SLIDES.length]);
   const [isInView, setIsInView] = useState(true);
+
   const sectionRef = useRef(null);
-  const videoRef = useRef(null);
+  const slotRefs = [useRef(null), useRef(null)];
+  const pendingTargetRef = useRef(null);
+
+  const standbySlot = 1 - activeSlot;
+
+  // Commit the switch once the standby video has buffered enough frames to play smoothly
+  const activateStandbySlot = (targetIdx) => {
+    const nextSlot = 1 - activeSlot;
+    const nextVideo = slotRefs[nextSlot].current;
+    if (nextVideo) {
+      nextVideo.currentTime = 0;
+      nextVideo.play().catch(() => {});
+    }
+    pendingTargetRef.current = null;
+    setCurrentSlide(targetIdx);
+    setActiveSlot(nextSlot);
+
+    // After the 1s crossfade finishes, preload the following slide into the old slot
+    const upcomingIdx = (targetIdx + 1) % HERO_SLIDES.length;
+    setTimeout(() => {
+      setSlotSlides((prev) => {
+        const updated = [...prev];
+        updated[activeSlot] = upcomingIdx;
+        return updated;
+      });
+    }, 1050);
+  };
+
+  const requestSlide = (targetIdx) => {
+    if (targetIdx === currentSlide) return;
+
+    const nextSlot = 1 - activeSlot;
+    const standbyVideo = slotRefs[nextSlot].current;
+
+    if (slotSlides[nextSlot] === targetIdx && standbyVideo && standbyVideo.readyState >= 2) {
+      activateStandbySlot(targetIdx);
+      return;
+    }
+
+    pendingTargetRef.current = targetIdx;
+    if (slotSlides[nextSlot] !== targetIdx) {
+      setSlotSlides((prev) => {
+        const updated = [...prev];
+        updated[nextSlot] = targetIdx;
+        return updated;
+      });
+    }
+  };
 
   const goToSlide = (index) => {
-    setCurrentSlide(index);
+    requestSlide(index);
   };
 
   // Track whether the hero is actually visible in the viewport
@@ -29,33 +79,41 @@ export default function HeroCarousel() {
     return () => observer.disconnect();
   }, []);
 
-  // Only auto-advance while hero is visible (prevents decoding 50MB+ videos off-screen)
+  // Auto-advance every 7 seconds while hero is visible
   useEffect(() => {
     if (!isInView) return;
     const timer = setTimeout(() => {
-      setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 8000);
+      requestSlide((currentSlide + 1) % HERO_SLIDES.length);
+    }, 7000);
     return () => clearTimeout(timer);
-  }, [currentSlide, isInView]);
+  }, [currentSlide, isInView, activeSlot, slotSlides]);
 
-  // Play/pause the single active video element
+  // Play the active slot when in view; pause both when scrolled away
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const activeVideo = slotRefs[activeSlot].current;
+    const otherVideo = slotRefs[1 - activeSlot].current;
+
     if (isInView) {
-      video.play().catch(() => {});
+      activeVideo?.play().catch(() => {});
     } else {
-      video.pause();
+      activeVideo?.pause();
+      otherVideo?.pause();
     }
-  }, [isInView, currentSlide]);
+  }, [isInView, activeSlot]);
+
+  const handleStandbyReady = (slotIndex) => {
+    if (slotIndex !== standbySlot) return;
+    const target = pendingTargetRef.current;
+    if (target !== null && slotSlides[slotIndex] === target) {
+      activateStandbySlot(target);
+    }
+  };
 
   const scrollToSection = (e, id) => {
     e.preventDefault();
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const activeSlide = HERO_SLIDES[currentSlide] || HERO_SLIDES[0];
 
   return (
     <section
@@ -64,21 +122,26 @@ export default function HeroCarousel() {
       id="home"
       data-theme="dark"
     >
-      {/* Mount only ONE active video decoder at a time instead of 5 simultaneous 40-70MB streams */}
-      <div className="hero-slide active" style={{ opacity: 1, zIndex: 1 }}>
-        <video
-          key={activeSlide.id}
-          ref={videoRef}
-          src={activeSlide.video}
-          poster={activeSlide.poster}
-          autoPlay={isInView}
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          className="hero-video"
-        />
-      </div>
+      {/* Two-slot crossfade: keeps current video looping with no poster flash until next video is ready */}
+      {[0, 1].map((slotIdx) => {
+        const slide = HERO_SLIDES[slotSlides[slotIdx]] || HERO_SLIDES[0];
+        const isActive = slotIdx === activeSlot;
+        return (
+          <div key={slotIdx} className={`hero-slide${isActive ? ' active' : ''}`}>
+            <video
+              ref={slotRefs[slotIdx]}
+              src={slide.video}
+              autoPlay={isActive && isInView}
+              muted
+              loop
+              playsInline
+              preload="auto"
+              onCanPlay={() => handleStandbyReady(slotIdx)}
+              className="hero-video"
+            />
+          </div>
+        );
+      })}
 
       <div className="video-overlay" />
 

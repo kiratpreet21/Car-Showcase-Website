@@ -23,7 +23,7 @@ export default function Loader() {
       <div className="loader">
         <div className="loader-logo">
           <img
-            src={assetUrl('/car_logo_dark_badge.svg')}
+            src={assetUrl('/photos/car_logo_dark_badge.svg')}
             alt="LuxeAuto Logo"
             className="loader-logo-img"
           />

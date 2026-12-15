@@ -69,7 +69,7 @@ export default function Navbar() {
           }}
         >
           <img
-            src={assetUrl('/car_logo.svg')}
+            src={assetUrl('/photos/car_logo.svg')}
             alt="LuxeAuto Logo"
             className="brand-logo-img"
           />

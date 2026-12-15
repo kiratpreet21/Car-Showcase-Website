@@ -375,7 +375,7 @@ export default function CarViewer3D({
     scene.add(shadowMesh);
 
     new RGBELoader().load(
-      assetUrl('/BMW M4.hdr'),
+      assetUrl('/model/BMW M4.hdr'),
       (texture) => {
         if (disposed) {
           texture.dispose();
@@ -703,18 +703,18 @@ export default function CarViewer3D({
 
     if (isFerrari) {
       loadModelWithFallback(
-        [assetUrl('/2020_ferrari_812_gts/scene.gltf')],
-        assetUrl('/2020_ferrari_812_gts.zip')
+        [assetUrl('/model/2020_ferrari_812_gts/scene.gltf')],
+        assetUrl('/model/2020_ferrari_812_gts.zip')
       );
     } else if (isMcLaren) {
       loadModelWithFallback(
-        [assetUrl('/mclaren_p1__www.vecarz.com/scene.gltf')],
-        [assetUrl('/mclaren_p1__www.vecarz.com.zip')]
+        [assetUrl('/model/mclaren_p1__www.vecarz.com/scene.gltf')],
+        [assetUrl('/model/mclaren_p1__www.vecarz.com.zip')]
       );
     } else {
       loadModelWithFallback(
-        [assetUrl('/BMW M4/scene.gltf')],
-        assetUrl('/2025_bmw_m4_competition.zip')
+        [assetUrl('/model/BMW M4/scene.gltf')],
+        assetUrl('/model/2025_bmw_m4_competition.zip')
       );
     }
 

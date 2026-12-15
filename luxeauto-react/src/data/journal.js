@@ -17,7 +17,7 @@ export const JOURNAL_ARTICLES = [
     title: 'The Architecture of Automotive Paint: Depth, Metallic Flake, and Clearcoat',
     excerpt:
       'An editorial look at how multi-layer clearcoat chemistry and metallic flake orientation transform sculpted bodywork under studio light.',
-    image: assetUrl('/red ferrari.avif'),
+    image: assetUrl('/photos/red ferrari.avif'),
     date: 'December 2026',
     readTime: '5 min read',
     featured: true,
@@ -34,7 +34,7 @@ export const JOURNAL_ARTICLES = [
     title: 'Why the Naturally Aspirated V12 Remains an Engineering Benchmark',
     excerpt:
       'Exploring linear throttle response, harmonic exhaust acoustics, and high-rpm mechanical purity in modern grand tourers.',
-    image: assetUrl('/download.jpg'),
+    image: assetUrl('/photos/download.jpg'),
     date: 'November 2026',
     readTime: '6 min read',
     featured: false,
@@ -50,7 +50,7 @@ export const JOURNAL_ARTICLES = [
     title: 'Inside the Bespoke Cabin: Leather, Alcantara, and Carbon Fibre',
     excerpt:
       'How material pairing—from Nappa hides to matte twill carbon and contrast stitching—shapes the sensory experience of a grand tourer.',
-    image: assetUrl('/peter-broomfield-m3m-lnR90uM-unsplash.jpg'),
+    image: assetUrl('/photos/peter-broomfield-m3m-lnR90uM-unsplash.jpg'),
     date: 'November 2026',
     readTime: '4 min read',
     featured: false,
@@ -66,7 +66,7 @@ export const JOURNAL_ARTICLES = [
     title: 'Forged Monoblock Wheels and the Physics of Unsprung Mass',
     excerpt:
       'Reducing rotational inertia at all four corners sharpens turn-in, improves ride compliance, and elevates braking stability.',
-    image: assetUrl('/BMW Black.jpg'),
+    image: assetUrl('/photos/BMW Black.jpg'),
     date: 'October 2026',
     readTime: '5 min read',
     featured: false,
@@ -82,7 +82,7 @@ export const JOURNAL_ARTICLES = [
     title: 'Electrified Precision: Pairing Twin-Turbo V8s with Hybrid Torque',
     excerpt:
       'How high-voltage electric motors eliminate turbo lag and unlock all-new levels of grand touring efficiency and pace.',
-    image: assetUrl('/Lambo.jpeg'),
+    image: assetUrl('/photos/Lambo.jpeg'),
     date: 'October 2026',
     readTime: '4 min read',
     featured: false,

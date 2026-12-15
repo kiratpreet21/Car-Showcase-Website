@@ -87,7 +87,7 @@ export default function DetailStats({ car }) {
 
   const secondarySrc = resolveAssetSrc(
     car.stickerSecondary || car.img,
-    '/BMW sticker 2.png'
+    '/photos/BMW sticker 2.png'
   );
   const isSecSticker = secondarySrc.toLowerCase().includes('sticker');
 
