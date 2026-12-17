@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import { formatCurrency } from '../data/cars';
+import { submitInquiry } from '../services/carService';
 import '../styles/contact.css';
 
 export default function ContactPage() {
@@ -54,7 +55,7 @@ export default function ContactPage() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const newErrors = {};
     const name = formData.name.trim();
@@ -74,18 +75,19 @@ export default function ContactPage() {
       return;
     }
 
-    const inquiries = JSON.parse(
-      localStorage.getItem('luxeAutoInquiries') || '[]'
-    );
-    inquiries.push({
+    const record = await submitInquiry({
       name,
       email,
       phone: formData.phone.trim(),
       subject,
       message,
       config: formData.config || null,
-      date: new Date().toISOString(),
     });
+
+    const inquiries = JSON.parse(
+      localStorage.getItem('luxeAutoInquiries') || '[]'
+    );
+    inquiries.push(record);
     localStorage.setItem('luxeAutoInquiries', JSON.stringify(inquiries));
     setSubmitted(true);
   };

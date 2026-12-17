@@ -4,6 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { useAuth } from '../context/AuthContext';
 import { FEATURED_CARS } from '../data/cars';
+import { submitTestDrive } from '../services/carService';
 import '../styles/pages.css';
 
 export default function TestDrivePage() {
@@ -36,7 +37,7 @@ export default function TestDrivePage() {
     if (errors[field]) setErrors((prev) => ({ ...prev, [field]: '' }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {};
 
@@ -59,14 +60,10 @@ export default function TestDrivePage() {
       return;
     }
 
-    const car = FEATURED_CARS.find((c) => c.id === form.vehicleId);
-    const record = {
-      id: `td_${Date.now()}`,
+    const record = await submitTestDrive({
       ...form,
-      vehicleName: car?.name || form.vehicleId,
       userEmail: currentUser?.email || 'guest',
-      submittedAt: new Date().toISOString(),
-    };
+    });
 
     const existing = JSON.parse(localStorage.getItem('luxeAutoTestDrives') || '[]');
     existing.push(record);
